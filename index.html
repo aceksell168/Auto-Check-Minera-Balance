@@ -360,6 +360,12 @@
       <div class="hint">Format: kolom dipisah Tab (paste dari Excel/Sheets).</div>
     </div>
 
+    <div class="row">
+      <label>Lampiran / Link SS</label>
+      <input type="text" id="linkSS1" placeholder="Tempel link screenshot (SS) di sini...">
+      <div class="hint">Link ini akan otomatis dimasukkan ke hasil generate.</div>
+    </div>
+
     <div class="actions">
       <button onclick="generate1()">🚀 Generate</button>
       <button class="secondary" onclick="copyOutput('output1', event)">📋 Copy</button>
@@ -549,8 +555,10 @@
       if (i < results.length - 1) out += '\n';
     });
 
-    // Link SS — 1 link untuk semua data
-    out += `\n<span class="label">Link SS</span> : <span class="link">(tempel 1 link ss di sini)</span>\n`;
+    // Lampiran / Link SS yang diinput pengguna
+    const linkSS = document.getElementById('linkSS1').value.trim();
+    const safeLinkSS = escapeHtml(linkSS || '(link SS belum diisi)');
+    out += `\\n<span class="label">Lampiran / Link SS</span> : <span class="link">${safeLinkSS}</span>\\n`;
 
     outputEl.innerHTML = out;
   }
@@ -607,6 +615,7 @@
 
   function clearPanel1() {
     document.getElementById('rawData1').value = '';
+    document.getElementById('linkSS1').value = '';
     document.getElementById('output1').textContent = 'Hasil akan muncul di sini...';
   }
   function clearPanel2() {
